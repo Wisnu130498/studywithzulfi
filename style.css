@@ -14,10 +14,14 @@
 ====================== */
 
 body {
-    font-family: "Poppins",sans-serif;
+    font-family: "Poppins", sans-serif;
     line-height: 1.6;
     color: #1f2937;
-    background-color: #FFF5EE;
+    background: linear-gradient(135deg,
+            #6283d5 0%,
+            #818bab 45%,
+            #ede9fe 100%);
+    background-attachment: fixed;
 }
 
 
@@ -37,7 +41,11 @@ a {
 
 header {
     width: 100%;
-    background-color: #123f7a;
+    background: linear-gradient(135deg,
+            #5174ce 0%,
+            #818bab 45%,
+            #ede9fe 100%);
+    background-attachment: fixed;
 }
 
 
@@ -52,7 +60,7 @@ nav {
 
     display: flex;
     align-items: center;
-    justify-content:space-between;
+    justify-content: space-between;
 
     padding: 0.2rem 0;
 }
@@ -105,7 +113,7 @@ nav ul a {
 ====================== */
 
 nav ul a:hover {
-    color: #d89b3d;
+    color: #1f2937;
 }
 
 
@@ -143,57 +151,55 @@ section h2 {
 ====================== */
 
 #home {
-  min-height: 80vh;
+    min-height: 80vh;
 
-  display: flex;
-  align-items: center;
+    display: flex;
+    align-items: center;
 
-  padding: 5rem 8%;
+    padding: 5rem 8%;
 
-  background-image:
-    linear-gradient(
-      rgba(0, 0, 0, 0.55),
-      rgba(0, 0, 0, 0.55)
-    ),
-    url("media-kursus-zulfi/hero/background-hero.jpg");
+    background-image:
+        linear-gradient(rgba(0, 0, 0, 0.55),
+            rgba(0, 0, 0, 0.55)),
+        url("media-kursus-zulfi/hero/background-hero.jpg");
 
-  background-size: cover;
-  background-position: center;
+    background-size: cover;
+    background-position: center;
 
-  border-bottom-left-radius: 20px;
-  border-bottom-right-radius: 20px;
-  color: #fff;
+    border-bottom-left-radius: 20px;
+    border-bottom-right-radius: 20px;
+    color: #fff;
 }
 
 .hero-content {
-  width: 100%;
-  max-width: 650px;
+    width: 100%;
+    max-width: 650px;
 }
 
 .hero-content h1 {
-  font-size: 3.5rem;
-  font-weight: 600;
-  line-height: 1.2;
+    font-size: 3.5rem;
+    font-weight: 600;
+    line-height: 1.2;
 
-  margin-bottom: 1.2rem;
+    margin-bottom: 1.2rem;
 
-  color: #fff;
+    color: #fff;
 }
 
 .hero-content p {
-  max-width: 560px;
+    max-width: 560px;
 
-  font-size: 1.4rem;
-  line-height: 2;
+    font-size: 1.4rem;
+    line-height: 2;
 
-  margin-bottom: 2.2rem;
+    margin-bottom: 2.2rem;
 
-  color: #f3f4f6;
+    color: #f3f4f6;
 }
 
 .hero-actions {
-  display: flex;
-  gap: 1rem;
+    display: flex;
+    gap: 1rem;
 }
 
 .hero-actions a {
@@ -225,12 +231,17 @@ section h2 {
 }
 
 #why-us h2 {
-    font-size: 30px;
+    font-size: 31px;
+}
+
+#why-us p {
+    color: #1f2937;
+    font-weight: 500;
 }
 
 .benefit-container {
     display: grid;
-    grid-template-columns: repeat(3,1fr);
+    grid-template-columns: repeat(3, 1fr);
     gap: 2rem;
 
     margin-top: 2rem;
@@ -279,9 +290,14 @@ section h2 {
     text-align: center;
 }
 
+#program p {
+    color: #1f2937;
+    font-weight: 500;
+}
+
 .course-container {
     display: grid;
-    grid-template-columns: repeat(3,1fr);
+    grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 2rem;
 
     margin-top: 2rem;
@@ -289,17 +305,61 @@ section h2 {
 }
 
 .course-card {
+    display: flex;
+    flex-direction: column;
+
     padding: 2rem;
-
     background-color: #fff;
-
     border: 1px solid #e5edf7;
-
     border-radius: 15px;
-
     box-shadow: 0 5px 15px rgba(18, 63, 122, 0.08);
 
     text-align: left;
+}
+
+.course-summary {
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+}
+
+.more-info-btn {
+    margin-top: auto;
+    align-self: flex-start;
+
+    padding: 0.5rem 1rem;
+
+    background-color: #123f7a;
+    color: #fff;
+
+    border: none;
+    border-radius: 8px;
+
+    font-family: inherit;
+    font-size: 0.9rem;
+    font-weight: 600;
+
+    cursor: pointer;
+
+    transition: background-color 0.3s ease,
+        transform 0.3s ease,
+        box-shadow 0.3s ease;
+}
+
+.more-info-btn:hover {
+    background-color: #0b2d59;
+    transform: translateY(-2px);
+    box-shadow: 0 5px 12px rgba(18, 63, 122, 0.2);
+}
+
+.course-card {
+    transition: transform 0.3s ease,
+                box-shadow 0.3s ease;
+}
+
+.course-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 10px 25px rgba(18, 63, 122, 0.12);
 }
 
 .course-card h3 {
@@ -327,6 +387,27 @@ section h2 {
     color: #4b5563;
 }
 
+/* ======================
+   COURSE DETAILS ANIMATION
+====================== */
+
+.course-details {
+    display: grid;
+    grid-template-rows: 0fr;
+    opacity: 0;
+    transition: grid-template-rows 0.35s ease,
+                opacity 0.35s ease;
+}
+
+.course-details-inner {
+    min-height: 0;
+    overflow: hidden;
+}
+
+.course-details.is-open {
+    grid-template-rows: 1fr;
+    opacity: 1;
+}
 
 /* ======================
    LEARNING PATH
@@ -334,6 +415,11 @@ section h2 {
 
 #learning-path {
     text-align: center;
+}
+
+#learning-path p {
+    color: #1f2937;
+    font-weight: 500;
 }
 
 .learning-path-container {
@@ -417,6 +503,11 @@ section h2 {
 
 #about {
     padding: 6rem 0;
+}
+
+#about p {
+    color: #1f2937;
+    font-weight: 500;
 }
 
 
@@ -568,6 +659,11 @@ section h2 {
     text-align: center;
 }
 
+#gallery p {
+    color: #1f2937;
+    font-weight: 500;
+}
+
 
 /* ======================
    GALLERY CONTAINER
@@ -581,7 +677,7 @@ section h2 {
     gap: 2rem;
 
     margin-top: 2rem;
-    
+
 }
 
 
@@ -625,6 +721,11 @@ section h2 {
 
 #contact {
     text-align: center;
+}
+
+#contact p {
+    color: #1f2937;
+    font-weight: 500;
 }
 
 
@@ -778,7 +879,7 @@ footer {
 /* CONTACT - TABLET */
 @media (min-width: 601px) and (max-width:900px) {
     .contact-container {
-        grid-template-columns: repeat(2,minmax(0, 1fr));
+        grid-template-columns: repeat(2, minmax(0, 1fr));
     }
 
     .contact-card:last-child {
@@ -887,7 +988,7 @@ footer {
         padding: 1.5rem;
     }
 
-/* LEARNING PATH */
+    /* LEARNING PATH */
     .learning-path-container {
         grid-template-columns: minmax(0, 1fr);
         gap: 1.25rem;
@@ -1079,6 +1180,7 @@ footer {
         width: 100%;
     }
 }
+
 /* ========== RESPONSIVE ABOUT =========== */
 
 /* TABLET */
@@ -1132,11 +1234,6 @@ footer {
         padding: 1.5rem;
     }
 
-    .course-card:last-child {
-        grid-column: 1 / -1;
-        width: 50%;
-        justify-self: center;
-    }
 }
 
 /* MOBILE */

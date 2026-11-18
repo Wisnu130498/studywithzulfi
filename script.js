@@ -20,3 +20,31 @@ navLinks.forEach(function (link) {
         navbarToggle.setAttribute("aria-expanded", "false");
     });
 });
+
+// ======================
+// COURSE MORE INFORMATION
+// ======================
+
+const moreInfoButtons = document.querySelectorAll(".more-info-btn");
+
+moreInfoButtons.forEach((button) => {
+
+    button.addEventListener("click", () => {
+
+        const courseCard = button.closest(".course-card");
+        const courseDetails = courseCard.querySelector(".course-details");
+
+        // TOGGLE DETAILS
+        const isOpen = courseDetails.classList.toggle("is-open");
+
+        // UPDATE BUTTON TEXT
+        button.textContent = isOpen
+            ? "Show Less"
+            : "More Information";
+
+        // UPDATE ACCESSIBILITY
+        button.setAttribute("aria-expanded", isOpen);
+
+    });
+
+});
