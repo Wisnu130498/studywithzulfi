@@ -42,8 +42,8 @@ a {
 header {
     width: 100%;
     background: linear-gradient(135deg,
-            #5174ce 0%,
-            #818bab 45%,
+            #d0d5e0 0%,
+            #35457c 45%,
             #ede9fe 100%);
     background-attachment: fixed;
 }
@@ -73,11 +73,19 @@ nav {
 .logo {
     display: flex;
     align-items: center;
+    gap: 0.6rem;
+    text-decoration: none;
 }
 
-.logo img {
-    width: 90px;
-    height: 90px;
+.logo-icon {
+    width: 75px;
+    height: 75px;
+    object-fit: contain;
+}
+
+.logo-text {
+    width: 195px;
+    height: auto;
     object-fit: contain;
 }
 
@@ -189,7 +197,7 @@ section h2 {
 .hero-content p {
     max-width: 560px;
 
-    font-size: 1.4rem;
+    font-size: 1.2rem;
     line-height: 2;
 
     margin-bottom: 2.2rem;
@@ -219,8 +227,8 @@ section h2 {
 }
 
 .hero-actions a:hover {
-    background-color: #d89b3d;
-    border-color: #d89b3d;
+    background-color: #1f2937;
+    border-color: #1f2937;
 }
 
 /* ======================
@@ -493,7 +501,7 @@ section h2 {
 }
 
 .learning-path-button:hover {
-    background-color: #d89b3d;
+    background-color: #1f2937;
 }
 
 
@@ -811,7 +819,7 @@ section h2 {
 }
 
 .contact-button:hover {
-    background-color: #d89b3d;
+    background-color: #1f2937;
 }
 
 
@@ -905,29 +913,6 @@ footer {
         width: 90%;
     }
 
-    /* NAVBAR */
-    nav {
-        width: 90%;
-        flex-wrap: wrap;
-        justify-content: center;
-        gap: 0.5rem;
-    }
-
-    .logo img {
-        width: 75px;
-        height: 75px;
-    }
-
-    nav ul {
-        flex-wrap: wrap;
-        justify-content: center;
-        gap: 0.6rem 1rem;
-        padding-bottom: 0.8rem;
-    }
-
-    nav ul a {
-        font-size: 0.85rem;
-    }
 
     /* HERO */
     #home {
@@ -1094,6 +1079,11 @@ footer {
    RESPONSIVE NAVBAR
 ====================== */
 
+/* ======================
+   RESPONSIVE NAVBAR
+====================== */
+
+/* TABLET & MOBILE */
 @media (max-width: 1024px) {
 
     nav.navbar {
@@ -1103,14 +1093,26 @@ footer {
         padding: 0.35rem 0;
     }
 
-    nav.navbar .logo img {
-        width: 64px;
-        height: 64px;
+    .logo {
+        gap: 0.5rem;
+        flex-shrink: 0;
+    }
+
+    .logo-icon {
+        width: 65px;
+        height: 65px;
+        object-fit: contain;
+    }
+
+    .logo-text {
+        width: 170px;
+        height: auto;
         object-fit: contain;
     }
 
     .navbar-toggle {
         display: flex;
+        flex-shrink: 0;
     }
 
     nav.navbar ul {
@@ -1142,7 +1144,32 @@ footer {
         display: block;
         padding: 0.65rem 0;
     }
+}
 
+/* SMARTPHONE */
+@media (max-width: 600px) {
+
+    nav.navbar {
+        min-height: 65px;
+    }
+
+    .logo {
+        gap: 0.35rem;
+    }
+
+    .logo-icon {
+        width: 48px;
+        height: 48px;
+    }
+
+    .logo-text {
+        width: 130px;
+    }
+
+    .navbar-toggle {
+        width: 40px;
+        height: 40px;
+    }
 }
 
 /* ======================
